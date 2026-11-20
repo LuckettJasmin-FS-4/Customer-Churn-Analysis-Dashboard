@@ -1,0 +1,586 @@
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.dashboard {
+  min-height: 100vh;
+  background: #f3f7fc;
+  color: #172b4d;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+  background: #142d4e;
+  color: white;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.dashboard-header p {
+  margin: 6px 0 0;
+  color: #b8d6f1;
+}
+
+.dashboard-status {
+  padding: 10px 18px;
+  border-radius: 24px;
+  background: #24496e;
+  color: #d8efff;
+  font-size: 14px;
+}
+
+.dashboard main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 42px 32px;
+}
+
+.welcome-section {
+  margin-bottom: 32px;
+}
+
+.welcome-section h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.welcome-section p {
+  color: #62758d;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.metric-card {
+  background: white;
+  padding: 26px;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(20, 45, 78, 0.06);
+  border: 1px solid #e2ebf5;
+}
+
+.metric-card h3 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #63758b;
+}
+
+.metric-value {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: #173b66;
+}
+
+@media (max-width: 900px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .dashboard main {
+    padding: 28px 18px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Playful welcome banner */
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 36px 42px;
+  margin-bottom: 32px;
+  border-radius: 28px;
+  background: linear-gradient(
+    120deg,
+    #e4e0ff 0%,
+    #e5efff 55%,
+    #d9f5f0 100%
+  );
+  border: 1px solid #d9ddf8;
+  overflow: hidden;
+}
+
+.welcome-section h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(24px, 3vw, 36px);
+  color: #23345f;
+}
+
+.welcome-section p {
+  max-width: 650px;
+  line-height: 1.7;
+  color: #586b8c;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #7965b6 !important;
+}
+
+.welcome-decoration {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 36px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome-section {
+    padding: 28px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Playful pastel metric cards */
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 28px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(45, 57, 100, 0.12);
+}
+
+.metric-card:nth-child(1) {
+  background: #e7f0ff;
+  border-color: #c9ddff;
+}
+
+.metric-card:nth-child(2) {
+  background: #f1e8ff;
+  border-color: #dfccff;
+}
+
+.metric-card:nth-child(3) {
+  background: #ffece5;
+  border-color: #ffd8c9;
+}
+
+.metric-card:nth-child(4) {
+  background: #e2f7ee;
+  border-color: #c4ebd9;
+}
+
+.metric-card::after {
+  content: "✦";
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  font-size: 30px;
+  opacity: 0.2;
+  color: #334b83;
+}
+
+.metric-card h3 {
+  color: #526580;
+  font-weight: 600;
+}
+
+.metric-card .metric-value {
+  font-size: 38px;
+  color: #243c68;
+}
+
+
+/* Customer prediction panel */
+.prediction-section {
+  background: #ffffff;
+  border: 1px solid #e2e5f5;
+  border-radius: 26px;
+  padding: 32px;
+  margin-top: 32px;
+  box-shadow: 0 10px 30px rgba(40, 55, 95, 0.06);
+}
+
+.prediction-section h2 {
+  margin: 0 0 8px;
+  color: #24365f;
+  font-size: 25px;
+}
+
+.prediction-section > p {
+  color: #6a7894;
+  margin-bottom: 26px;
+}
+
+.prediction-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.prediction-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #35476d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.prediction-form input,
+.prediction-form select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d8def0;
+  border-radius: 13px;
+  background: #f8f9ff;
+  color: #24365f;
+  font-size: 15px;
+  outline: none;
+}
+
+.prediction-form input:focus,
+.prediction-form select:focus {
+  border-color: #9d8bea;
+  box-shadow: 0 0 0 3px rgba(157, 139, 234, 0.15);
+}
+
+.predict-button {
+  grid-column: 1 / -1;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #7968db, #5697ed);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.predict-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(121, 104, 219, 0.25);
+}
+
+@media (max-width: 600px) {
+  .prediction-section {
+    padding: 24px;
+  }
+
+  .prediction-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* IQ robot mascot */
+.welcome-decoration {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iq-robot {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(102, 80, 170, 0.18));
+  animation: iqFloat 4s ease-in-out infinite;
+}
+
+@keyframes iqFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 600px) {
+  .iq-robot {
+    width: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iq-robot,
+  .welcome-decoration {
+    animation: none;
+  }
+}
+
+/* IQ assistant interaction */
+.iq-assistant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 250px;
+}
+
+.iq-message {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: white;
+  color: #4c437e !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(100, 80, 160, 0.12);
+}
+
+.iq-test-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 12px;
+  background: #7968db;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.iq-test-button:hover {
+  background: #6653c9;
+}
+
+/* IQ prediction results */
+.prediction-result {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f2ebff, #e8f2ff);
+  border: 1px solid #dcd5fa;
+  color: #263b67;
+}
+
+.prediction-result h3 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.prediction-result p {
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+/* IQ's animated churn risk meter */
+.risk-meter {
+  margin: 20px 0;
+}
+
+.risk-meter-track {
+  width: 100%;
+  height: 16px;
+  background: #e6e9f5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.risk-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  animation: riskFill 1.2s ease-out both;
+}
+
+.risk-meter-fill.low-risk {
+  background: linear-gradient(90deg, #a8e6cf, #64cdb8);
+}
+
+.risk-meter-fill.high-risk {
+  background: linear-gradient(90deg, #c6a5ff, #f4a4a8);
+}
+
+.risk-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #687694;
+}
+
+@keyframes riskFill {
+  from {
+    width: 0;
+  }
+}
+
+/* Floating IQ assistant */
+.welcome-decoration {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 250px;
+  max-width: calc(100vw - 32px);
+}
+
+.iq-assistant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.iq-message {
+  background: #ffffff;
+  border: 2px solid #dcd5fa;
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(73, 62, 130, 0.15);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Keep IQ comfortable on smaller screens */
+@media (max-width: 600px) {
+  .welcome-decoration {
+    bottom: 12px;
+    right: 12px;
+    width: 170px;
+  }
+
+  .iq-message {
+    font-size: 11px;
+    padding: 10px;
+  }
+}
+
+/* Meep's floating chat window */
+.meep-chat-window {
+  position: absolute;
+  bottom: 250px;
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  height: 400px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border: 2px solid #ded4ff;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(40, 35, 90, 0.18);
+
+  overflow: hidden;
+  z-index: 1001;
+}
+
+/* Meep's chat header */
+.meep-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #e9e1ff, #dcefff);
+  color: #243b65;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.meep-chat-header button {
+  background: transparent;
+  border: none;
+  color: #243b65;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Meep's conversation area */
+.meep-chat-body {
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+
+  color: #445a80;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.meep-chat-body p {
+  margin: 0;
+  padding: 14px;
+  background: #f1ecff;
+  border-radius: 14px;
+}
+
+/* Meep's message input */
+.meep-chat-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e9e1ff;
+  background: #ffffff;
+}
+
+.meep-chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #ded4ff;
+  border-radius: 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+.meep-chat-input-area input:focus {
+  border-color: #9b87e8;
+}
+
+.meep-chat-input-area button {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: #8270dc;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meep-chat-input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
