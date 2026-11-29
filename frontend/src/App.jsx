@@ -5,6 +5,8 @@ import "./App.css";
 import iqRobot from "./assets/iq-robot.png";
 import iqThinking from "./assets/iq-thinking.png";
 import iqConcerned from "./assets/iq-concerned.png";
+import CustomerTrends from "./components/CustomerTrends";
+
 
 function App() {
    // Track IQ's current reaction
@@ -336,14 +338,18 @@ ${message}`
 
 <img
   src={
-    iqMood === "thinking"
+    meepThinking || iqMood === "thinking"
       ? iqThinking
       : iqMood === "concerned"
         ? iqConcerned
         : iqRobot
   }
-  alt={`Meep is feeling ${iqMood}`}
-  className="iq-robot"
+  alt={`Meep is feeling ${meepThinking ? "thinking" : iqMood}`}
+  className={`iq-robot ${
+    meepThinking || iqMood === "thinking"
+      ? "meep-thinking"
+      : ""
+  }`}
   onClick={() => setMeepChatOpen((open) => !open)}
   style={{ cursor: "pointer" }}
 />
@@ -368,7 +374,7 @@ ${message}`
         setIqMood(iqMood === "happy" ? "thinking" : "happy")
       }
     >
-      Test IQ's Reaction
+      Test Meep's Reaction
     </button>
   </div>
 </div>
@@ -396,6 +402,8 @@ ${message}`
             <p className="metric-value">84.31%</p>
           </div>
         </section>
+
+<CustomerTrends />
 
 <section className="prediction-section">
   <h2>Customer Churn Prediction</h2>
@@ -463,7 +471,7 @@ ${message}`
   
 <div ref={resultRef} className="prediction-result">
 
-    <h3>🤖 IQ's Churn Analysis</h3>
+    <h3>🤖 Meep's Churn Analysis</h3>
 
 <p>
   <strong>Churn Probability:</strong>{" "}
