@@ -6,6 +6,20 @@ import joblib
 from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 import httpx
+import os
+from dotenv import load_dotenv
+from elevenlabs.client import ElevenLabs
+from fastapi.responses import Response
+from fastapi import HTTPException
+# Load environment variables
+load_dotenv()
+
+# Meep's custom voice configuration
+elevenlabs_client = ElevenLabs(
+    api_key=os.getenv("ELEVENLABS_API_KEY")
+)
+
+MEEP_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID")
 
 # Create the ChurnIQ API application
 app = FastAPI(
@@ -129,3 +143,39 @@ async def chat_with_meep(request: MeepChatRequest):
                 "Please try again in a moment!"
             ),
         }
+# Meep's voice request model
+class MeepVoiceRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+# Generate Meep's custom voice
+@app.post("/voice")
+def generate_meep_voice(request: MeepVoiceRequest):
+    if not MEEP_VOICE_ID or not os.getenv("ELEVENLABS_API_KEY"):
+        raise HTTPException(
+            status_code=503,
+            detail="Meep's voice is not configured."
+        )
+
+    try:
+        audio = elevenlabs_client.text_to_speech.convert(
+            voice_id=MEEP_VOICE_ID,
+            model_id="eleven_multilingual_v2",
+            output_format="mp3_44100_128",
+            text=request.text
+        )
+
+        audio_bytes = b"".join(audio)
+
+        return Response(
+            content=audio_bytes,
+            media_type="audio/mpeg"
+        )
+
+    except Exception as error:
+        print("Meep voice error:", type(error).__name__)
+
+        raise HTTPException(
+            status_code=502,
+            detail="Meep is having trouble speaking."
+        )

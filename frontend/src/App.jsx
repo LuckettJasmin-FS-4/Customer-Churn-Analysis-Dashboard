@@ -2,10 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
-import iqRobot from "./assets/iq-robot.png";
-import iqThinking from "./assets/iq-thinking.png";
-import iqConcerned from "./assets/iq-concerned.png";
+import iqRobot from "./assets/meep-happy.png";
+import meepBlink from "./assets/meep-blink-aligned.png";
+import iqThinking from "./assets/meep-thinking.png";
+import iqConcerned from "./assets/meep-concerned.png";
 import CustomerTrends from "./components/CustomerTrends";
+import { speakMeep, stopMeep, setMeepVolume } from "./utils/meepVoice";
 
 
 function App() {
@@ -19,6 +21,80 @@ const [meepChatOpen, setMeepChatOpen] = useState(false);
 const [meepMessage, setMeepMessage] = useState("");
 const [meepMessages, setMeepMessages] = useState([]);
 const [meepThinking, setMeepThinking] = useState(false);
+const [meepBlinking, setMeepBlinking] = useState(false);
+const [meepSpeaking, setMeepSpeaking] = useState(false);
+const [meepVoiceEnabled, setMeepVoiceEnabled] = useState(
+  () => localStorage.getItem("meepVoiceEnabled") !== "false"
+);
+
+const [meepVolume, setMeepVolumeState] = useState(() => {
+  const saved = localStorage.getItem("meepVolume");
+  const value = saved === null ? 45 : Number(saved);
+  return Number.isFinite(value)
+    ? Math.max(0, Math.min(100, value))
+    : 45;
+});
+
+const meepVoiceEnabledRef = useRef(meepVoiceEnabled);
+
+useEffect(() => {
+  setMeepVolume(meepVolume / 100);
+  localStorage.setItem("meepVolume", String(meepVolume));
+}, [meepVolume]);
+
+useEffect(() => {
+  meepVoiceEnabledRef.current = meepVoiceEnabled;
+  localStorage.setItem("meepVoiceEnabled", String(meepVoiceEnabled));
+
+  if (!meepVoiceEnabled) {
+    stopMeep();
+    setMeepSpeaking(false);
+  }
+}, [meepVoiceEnabled]);
+
+useEffect(() => {
+  let blinkTimer;
+  let reopenTimer;
+  let doubleBlinkTimer;
+
+  // Preload Meep's blinking image
+  const blinkImage = new Image();
+  blinkImage.src = meepBlink;
+
+  const scheduleBlink = () => {
+    const delay = 3000 + Math.random() * 4000;
+
+    blinkTimer = setTimeout(() => {
+      setMeepBlinking(true);
+
+      reopenTimer = setTimeout(() => {
+        setMeepBlinking(false);
+
+        // 25% chance of a double blink
+        if (Math.random() < 0.25) {
+          doubleBlinkTimer = setTimeout(() => {
+            setMeepBlinking(true);
+
+            reopenTimer = setTimeout(() => {
+              setMeepBlinking(false);
+              scheduleBlink();
+            }, 130);
+          }, 180);
+        } else {
+          scheduleBlink();
+        }
+      }, 130);
+    }, delay);
+  };
+
+  scheduleBlink();
+
+  return () => {
+    clearTimeout(blinkTimer);
+    clearTimeout(reopenTimer);
+    clearTimeout(doubleBlinkTimer);
+  };
+}, []);
 
 const meepChatBodyRef = useRef(null);
 
@@ -212,6 +288,37 @@ console.log("ChurnIQ prediction:", data);
 
    
 
+<div className="meep-voice-controls">
+  <button
+    type="button"
+    className="meep-mute-button"
+    aria-label={meepVoiceEnabled ? "Mute Meep" : "Unmute Meep"}
+    aria-pressed={!meepVoiceEnabled}
+    title={meepVoiceEnabled ? "Mute Meep" : "Unmute Meep"}
+    onClick={() => setMeepVoiceEnabled((enabled) => !enabled)}
+  >
+    {meepVoiceEnabled ? "🔊" : "🔇"}
+  </button>
+
+  <input
+    type="range"
+    className="meep-volume-slider"
+    min="0"
+    max="100"
+    step="5"
+    value={meepVolume}
+    disabled={!meepVoiceEnabled}
+    aria-label="Meep voice volume"
+    onChange={(event) =>
+      setMeepVolumeState(Number(event.target.value))
+    }
+  />
+
+  <span className="meep-volume-value">
+    {meepVoiceEnabled ? `${meepVolume}%` : "Muted"}
+  </span>
+</div>
+
 <div className="meep-chat-body" ref={meepChatBodyRef}>
 
   <p className="meep-welcome-message">
@@ -300,7 +407,14 @@ ${message}`
       ...previous,
       { role: "assistant", content: data.response },
     ]);
-    
+    // Speak Meep's AI response
+if (meepVoiceEnabledRef.current) {
+  speakMeep(
+    data.response,
+    () => setMeepSpeaking(true),
+    () => setMeepSpeaking(false)
+  );
+}
 } catch (error) {
   console.error("Meep chat error:", error);
 
@@ -342,7 +456,9 @@ ${message}`
       ? iqThinking
       : iqMood === "concerned"
         ? iqConcerned
-        : iqRobot
+        : meepBlinking
+          ? meepBlink
+          : iqRobot
   }
   alt={`Meep is feeling ${meepThinking ? "thinking" : iqMood}`}
   className={`iq-robot ${
