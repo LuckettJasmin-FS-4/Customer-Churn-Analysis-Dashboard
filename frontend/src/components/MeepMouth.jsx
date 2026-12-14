@@ -1,6 +1,21 @@
 export default function MeepMouth({ level = 0 }) {
   const intensity = Math.max(0, Math.min(1, level));
-  const mouthHeight = 4 + intensity * 24;
+
+  const centerX = 808;
+  const centerY = 520;
+
+  const width = 28 + intensity * 19;
+  const upperCurve = 3 + intensity * 12;
+  const lowerCurve = 8 + intensity * 45;
+
+  const mouthPath = `
+    M ${centerX - width} ${centerY}
+    Q ${centerX} ${centerY - upperCurve}
+      ${centerX + width} ${centerY}
+    Q ${centerX} ${centerY + lowerCurve}
+      ${centerX - width} ${centerY}
+    Z
+  `;
 
   return (
     <svg
@@ -41,20 +56,14 @@ export default function MeepMouth({ level = 0 }) {
         />
       ) : (
         <>
-          <ellipse
-            cx="808"
-            cy="525"
-            rx={32 + intensity * 10}
-            ry={mouthHeight}
+          <path
+            d={mouthPath}
             fill="#75fff4"
             filter="url(#meep-mouth-glow)"
           />
 
-          <ellipse
-            cx="808"
-            cy="525"
-            rx={32 + intensity * 10}
-            ry={mouthHeight}
+          <path
+            d={mouthPath}
             fill="#75fff4"
           />
         </>
