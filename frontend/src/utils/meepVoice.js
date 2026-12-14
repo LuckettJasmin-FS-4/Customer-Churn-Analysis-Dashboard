@@ -1,4 +1,7 @@
+import { createMeepAudioAnalyzer } from "./meepAudioAnalyzer";
+
 let currentAudio = null;
+let currentAnalyzer = null;
 let currentAudioUrl = null;
 let currentRequest = null;
 let activeOnEnd = null;
@@ -25,6 +28,11 @@ export function getMeepVolume() {
 // Stop any existing speech or audio
 export function stopMeep() {
   playbackId++;
+
+  if (currentAnalyzer) {
+    currentAnalyzer.stop();
+    currentAnalyzer = null;
+  }
 
   if (currentRequest) {
     currentRequest.abort();
@@ -90,7 +98,7 @@ function speakBrowser(message, onStart, onEnd, id) {
 }
 
 // Meep's custom ElevenLabs voice
-export async function speakMeep(message, onStart, onEnd) {
+export async function speakMeep(message, onStart, onEnd, onLevel) {
   if (!message?.trim()) return;
 
   stopMeep();
@@ -150,7 +158,37 @@ export async function speakMeep(message, onStart, onEnd) {
     currentAudio.onended = finish;
     currentAudio.onerror = finish;
 
-    await currentAudio.play();
+    const playingAudio = currentAudio;
+
+    await playingAudio.play();
+
+    if (id !== playbackId) return;
+
+    try {
+      const analyzer = await createMeepAudioAnalyzer(
+        playingAudio,
+        audioBlob,
+        (level) => {
+          if (id === playbackId) {
+            onLevel?.(level);
+          }
+        }
+      );
+
+      if (id !== playbackId) {
+        analyzer?.stop();
+        return;
+      }
+
+      currentAnalyzer = analyzer;
+      currentAnalyzer?.start();
+
+    } catch (analysisError) {
+      console.warn(
+        "Meep audio analysis unavailable:",
+        analysisError
+      );
+    }
 
   } catch (error) {
     if (id !== playbackId) return;

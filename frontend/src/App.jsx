@@ -1,3 +1,4 @@
+import MeepMouth from "./components/MeepMouth";
 
 
 import { useState, useEffect, useRef } from "react";
@@ -23,6 +24,8 @@ const [meepMessages, setMeepMessages] = useState([]);
 const [meepThinking, setMeepThinking] = useState(false);
 const [meepBlinking, setMeepBlinking] = useState(false);
 const [meepSpeaking, setMeepSpeaking] = useState(false);
+  const [meepMouthLevel, setMeepMouthLevel] = useState(0);
+
 const [meepVoiceEnabled, setMeepVoiceEnabled] = useState(
   () => localStorage.getItem("meepVoiceEnabled") !== "false"
 );
@@ -412,7 +415,11 @@ if (meepVoiceEnabledRef.current) {
   speakMeep(
     data.response,
     () => setMeepSpeaking(true),
-    () => setMeepSpeaking(false)
+    () => {
+      setMeepSpeaking(false);
+      setMeepMouthLevel(0);
+    },
+    (level) => setMeepMouthLevel(level)
   );
 }
 } catch (error) {
@@ -450,25 +457,37 @@ if (meepVoiceEnabledRef.current) {
 )}
 
 
-<img
-  src={
-    meepThinking || iqMood === "thinking"
-      ? iqThinking
-      : iqMood === "concerned"
-        ? iqConcerned
-        : meepBlinking
-          ? meepBlink
-          : iqRobot
-  }
-  alt={`Meep is feeling ${meepThinking ? "thinking" : iqMood}`}
-  className={`iq-robot ${
+<div
+  className={`iq-robot meep-animation-container ${
     meepThinking || iqMood === "thinking"
       ? "meep-thinking"
       : ""
   }`}
-  onClick={() => setMeepChatOpen((open) => !open)}
-  style={{ cursor: "pointer" }}
-/>
+>
+  <img
+    src={
+      meepThinking || iqMood === "thinking"
+        ? iqThinking
+        : iqMood === "concerned"
+          ? iqConcerned
+          : meepBlinking
+            ? meepBlink
+            : iqRobot
+    }
+    alt={`Meep is feeling ${meepThinking ? "thinking" : iqMood}`}
+    className="meep-body-image"
+    onClick={() => setMeepChatOpen((open) => !open)}
+    style={{ cursor: "pointer" }}
+  />
+
+  {meepSpeaking &&
+    !meepThinking &&
+    iqMood === "happy" &&
+    !meepBlinking && (
+      <MeepMouth level={meepMouthLevel} />
+    )}
+
+</div>
 
 
   
